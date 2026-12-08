@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI2 Paper 3 (Watch)</title><style>*{box-sizing:border-box}html,body{margin:0;background:#000;color:#eee;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+.card{display:none;padding:16vw 11vw 30vw}.card.on{display:block}
+.sec{font-size:11px;color:#8fb4e8;text-align:center;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.qhead{text-align:center}.qhead h3{font-size:16px;margin:0}.marks{display:block;font-size:12px;color:#9aa}
+.part{display:block;margin:10px 0}.part .lbl{font-weight:700;margin-right:4px}.part .pm{color:#9aa;font-size:12px;margin-left:4px}
+.secnote{font-size:12px;color:#9aa}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:6px auto;font-size:12px}
+td,th{border:1px solid #555;padding:2px 6px;text-align:center}th{background:#222}
+table.cmp td,table.cmp th{text-align:left}
+code,.f{font-family:Consolas,monospace;font-size:11px}
+.f{display:block;background:#111;border:1px solid #333;padding:6px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.eq{background:#111;border:1px solid #333;padding:6px;margin:6px 0;font-size:13px;overflow-x:auto}
+.brace .b{font-size:30px}.brace table{display:inline-table}.brace td{border:none;font-size:12px}
+figure{margin:8px 0;background:#fff;border-radius:8px;padding:4px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:#333;font-size:10px;text-align:center}
+ul,ol{padding-left:18px;margin:6px 0}.mcq ol{list-style:upper-alpha}
+.answer{scroll-margin-top:16vw;display:none;margin-top:10px;background:#0f2a17;border-left:3px solid #4caf50;padding:8px 10px;border-radius:6px;font-size:14px}
+.answer.show{display:block}.answer h4{margin:0 0 4px;font-size:11px;color:#7fd28a;text-transform:uppercase}
+.tog{display:block;margin:14px auto 0;width:70%;min-height:44px;border-radius:22px;border:none;background:#1f5fae;color:#fff;font-size:15px}
+.tog.on{background:#3c8d4a}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0 7vw;background:linear-gradient(transparent,#000 35%)}
+nav button{width:48px;height:48px;border-radius:50%;border:none;background:#333;color:#fff;font-size:22px}
+#pos{font-size:12px;color:#aaa;min-width:44px;text-align:center}
+.title{padding:22vw 12vw;text-align:center}.title h1{font-size:18px;margin:0 0 8px}.title p{font-size:13px;color:#aaa}</style></head><body><section class="card"><div class="title"><h1>AI2 Sample Paper 3</h1><p>50 marks · Section A both 10-mark Qs · Section B all six 5-mark Qs</p><p>Swipe or use ‹ › to move.<br>Tap “Show answer” to check.</p></div></section><section class="card"><div class="sec">Section A: answer BOTH questions (20 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 1: Convolutional Neural Networks</h3><span class="marks">[10 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">With a neat, labelled diagram, explain the basic architecture of a CNN. Show which part does feature extraction and which part does classification, and say where ReLU and SoftMax are used.</span><span class="pm">[3]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">What is a pixel, and how is a colour image represented as input to a CNN?</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">Convolve the input with the kernel below (stride 1, no padding) and give the full feature map.
+    <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
+      <div><em>Input</em><table class="m"><tr><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>3</td><td>1</td><td>0</td></tr><tr><td>0</td><td>2</td><td>4</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>2</td></tr></table></div>
+      <div><em>Kernel</em><table class="m"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table></div>
+    </div></span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(d)</span><span class="txt">Apply max pooling and average pooling (2×2 kernel, stride 2) to the feature map below. State the main purpose of pooling, and how it differs from the purpose of convolution.
+    <table class="m"><tr><td>4</td><td>1</td><td>2</td><td>0</td></tr><tr><td>3</td><td>2</td><td>1</td><td>5</td></tr><tr><td>0</td><td>6</td><td>2</td><td>2</td></tr><tr><td>1</td><td>1</td><td>3</td><td>4</td></tr></table></span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(e)</span><span class="txt">A 64×64×3 image passes through: Conv (10 filters, 5×5, stride 1, padding 0) → Max pool 2×2 stride 2 → Conv (20 filters, 3×3, stride 1, <strong>padding 1</strong>) → Max pool 2×2 stride 2 → Flatten. Using <code>output = (W − K + 2P)/S + 1</code>, give the size after each layer and the length of the flattened vector.</span><span class="pm">[2]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong></p>
+    <figure>
+<svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="12">
+<defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2330"/></marker></defs>
+<g stroke="#1d2330" stroke-width="1.4" fill="none">
+<line x1="90" y1="80" x2="102" y2="80" marker-end="url(#ac)"/><line x1="185" y1="80" x2="197" y2="80" marker-end="url(#ac)"/><line x1="280" y1="80" x2="292" y2="80" marker-end="url(#ac)"/><line x1="375" y1="80" x2="387" y2="80" marker-end="url(#ac)"/><line x1="470" y1="80" x2="482" y2="80" marker-end="url(#ac)"/><line x1="565" y1="80" x2="577" y2="80" marker-end="url(#ac)"/><line x1="660" y1="80" x2="672" y2="80" marker-end="url(#ac)"/><line x1="755" y1="80" x2="767" y2="80" marker-end="url(#ac)"/>
+<path d="M105,135 v8 h372 v-8"/><path d="M485,135 v8 h270 v-8"/>
+</g>
+<g stroke="#1d2330" stroke-width="1.4"><rect x="10" y="55" width="80" height="50" rx="4" fill="#fff"/><rect x="105" y="55" width="80" height="50" rx="4" fill="#e6effa"/><rect x="200" y="55" width="80" height="50" rx="4" fill="#e6effa"/><rect x="295" y="55" width="80" height="50" rx="4" fill="#e6effa"/><rect x="390" y="55" width="80" height="50" rx="4" fill="#e6effa"/><rect x="485" y="55" width="80" height="50" rx="4" fill="#fff"/><rect x="580" y="55" width="80" height="50" rx="4" fill="#fff"/><rect x="675" y="55" width="80" height="50" rx="4" fill="#fff"/></g><g fill="#1d2330" text-anchor="middle"><text x="50" y="77">Input</text><text x="50" y="93">image</text><text x="145" y="77">Conv</text><text x="145" y="93">+ ReLU</text><text x="240" y="85">Pooling</text><text x="335" y="77">Conv</text><text x="335" y="93">+ ReLU</text><text x="430" y="85">Pooling</text><text x="525" y="85">Flatten</text><text x="620" y="77">Fully</text><text x="620" y="93">connected</text><text x="715" y="77">SoftMax</text><text x="715" y="93">output</text><text x="291" y="165">Feature extraction (repeat conv + ReLU + pool)</text>
+<text x="620" y="165">Classification</text>
+<text x="690" y="40" font-size="11" fill="#5b6475">Zebra 0.7 · Horse 0.2 · Dog 0.1</text>
+</g></svg><figcaption>CNN architecture. Blue = feature extraction layers.</figcaption></figure>
+    <ul>
+      <li><strong>Feature extraction:</strong> convolution layers slide kernels over the image to pick out edges, textures and shapes. ReLU follows each convolution to add non-linearity. Pooling layers shrink the feature maps. This block repeats.</li>
+      <li><strong>Classification:</strong> flattening unrolls the feature maps into one vector. Fully connected layers combine the features, and <strong>SoftMax</strong> at the output gives a probability for each class (e.g. Horse 0.2, Zebra 0.7, Dog 0.1).</li>
+    </ul>
+    <p>Award 1 mark for the diagram in the correct order, 1 for the two stages, and 1 for placing ReLU and SoftMax correctly. Pooling and flatten layers have no activation function.</p>
+    <p><strong>(b)</strong> A pixel is the smallest unit of an image and holds the colour and intensity at that point. A colour image is a grid of pixels with three values each, for the R, G and B channels, so it is fed in as three stacked matrices (e.g. 64×64×3).</p>
+    <p><strong>(c)</strong> The kernel adds the top-left and bottom-right values of each 2×2 window. The output is (4 − 2)/1 + 1 = 3, so 3×3.</p>
+    <span class="f">Row 1: 2+3=5   1+1=2   0+0=0
+Row 2: 1+2=3   3+4=7   1+1=2
+Row 3: 0+0=0   2+1=3   4+2=6</span>
+    <table class="m"><tr><td>5</td><td>2</td><td>0</td></tr><tr><td>3</td><td>7</td><td>2</td></tr><tr><td>0</td><td>3</td><td>6</td></tr></table>
+    <p>Award 1 mark for the method and 1 for all nine values.</p>
+    <p><strong>(d)</strong> The four windows are {4,1,3,2}, {2,0,1,5}, {0,6,1,1} and {2,2,3,4}.</p>
+    <table class="m"><tr><th colspan="2">Max</th><th style="border:none"></th><th colspan="2">Average</th></tr>
+      <tr><td>4</td><td>5</td><td style="border:none"></td><td>2.5</td><td>2</td></tr>
+      <tr><td>6</td><td>4</td><td style="border:none"></td><td>2</td><td>2.75</td></tr></table>
+    <p>Pooling's main purpose is <strong>dimensionality reduction</strong> (shrinking the feature maps). Convolution's main purpose is <strong>feature extraction</strong>, not reducing size. Award 1 mark for the two grids and 1 for the purposes.</p>
+    <p><strong>(e)</strong></p>
+    <span class="f">Conv1: (64 − 5 + 0)/1 + 1 = 60   → 60×60×10
+Pool1: 60/2 = 30                 → 30×30×10
+Conv2: (30 − 3 + 2)/1 + 1 = 30   → 30×30×20   (padding 1 keeps the size)
+Pool2: 30/2 = 15                 → 15×15×20
+Flatten: 15 × 15 × 20 = 4500</span>
+    <p>Award 1 mark for the four layer sizes (depth = number of filters) and 1 for 4500.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section A: answer BOTH questions (20 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 2: Swarm Intelligence (PSO and ACO)</h3><span class="marks">[10 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">Explain the concept of Particle Swarm Optimization and what inspired it. Define a particle, pbest and gbest, and write the equations used to update <strong>pbest</strong> and <strong>gbest</strong> in a minimisation problem.</span><span class="pm">[3]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">Draw a neat, labelled flowchart of the PSO algorithm. Include the velocity and position update equations.</span><span class="pm">[3]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">With a diagram, explain how real ants find the shortest path between their nest and a food source, and define stigmergy.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(d)</span><span class="txt">Compare PSO and ACO under four headings.</span><span class="pm">[2]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> PSO is a population-based swarm-intelligence optimisation algorithm, proposed by <strong>Eberhart and Kennedy (1995)</strong>. It is inspired by the foraging and social behaviour of bird flocks and fish schools: each member learns from its own experience and from the rest of the swarm. Like a GA it starts from a random population, but it has no crossover or mutation. Instead, each solution has a randomised velocity (1 mark).</p>
+    <p>A <strong>particle</strong> is one candidate solution, with a position x<sub>i</sub>, a velocity v<sub>i</sub> and a fitness f(x<sub>i</sub>). <strong>pbest</strong> p<sub>(i,lb)</sub> is the best solution particle i has found so far. <strong>gbest</strong> p<sub>gb</sub> is the best found by any particle in the swarm (1 mark).</p>
+    <div class="eq">p<sub>(i,lb)</sub>(t+1) =
+      <span class="brace"><span class="b">{</span><table>
+        <tr><td>x<sub>i</sub>(t+1)</td><td>if f(x<sub>i</sub>(t+1)) &lt; f(p<sub>(i,lb)</sub>(t))</td></tr>
+        <tr><td>p<sub>(i,lb)</sub>(t)</td><td>otherwise</td></tr></table></span>
+      <br><br>p<sub>gb</sub>(t) ∈ {p<sub>(1,lb)</sub>(t), …, p<sub>(N,lb)</sub>(t)} &nbsp;|&nbsp; f(p<sub>gb</sub>(t)) = min{f(p<sub>(1,lb)</sub>(t)), …, f(p<sub>(N,lb)</sub>(t))}</div>
+    <p>Award 1 mark for the two equations, where N is the number of particles.</p>
+    <p><strong>(b)</strong> Award 1 mark for the outer generation loop (t up to T), 1 for the inner particle loop (i up to N) and 1 for the update equations.</p>
+    <figure>
+      <svg viewBox="0 0 540 760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="13">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2330"/></marker></defs>
+        <g stroke="#1d2330" stroke-width="1.4" fill="none">
+          <!-- main down arrows -->
+          <line x1="200" y1="50" x2="200" y2="68" marker-end="url(#ar)"/>
+          <line x1="200" y1="110" x2="200" y2="128" marker-end="url(#ar)"/>
+          <line x1="200" y1="170" x2="200" y2="178" marker-end="url(#ar)"/>
+          <line x1="200" y1="250" x2="200" y2="273" marker-end="url(#ar)"/>
+          <line x1="200" y1="315" x2="200" y2="333" marker-end="url(#ar)"/>
+          <line x1="200" y1="365" x2="200" y2="383" marker-end="url(#ar)"/>
+          <line x1="200" y1="425" x2="200" y2="443" marker-end="url(#ar)"/>
+          <line x1="200" y1="485" x2="200" y2="503" marker-end="url(#ar)"/>
+          <line x1="200" y1="545" x2="200" y2="563" marker-end="url(#ar)"/>
+          <line x1="200" y1="595" x2="200" y2="603" marker-end="url(#ar)"/>
+          <line x1="200" y1="675" x2="200" y2="698" marker-end="url(#ar)"/>
+          <!-- yes to output -->
+          <line x1="280" y1="215" x2="358" y2="215" marker-end="url(#ar)"/>
+          <line x1="430" y1="235" x2="430" y2="268" marker-end="url(#ar)"/>
+          <!-- inner loop (No) -->
+          <polyline points="120,640 50,640 50,405 78,405" marker-end="url(#ar)"/>
+          <!-- outer loop -->
+          <polyline points="80,715 20,715 20,215 118,215" marker-end="url(#ar)"/>
+        </g>
+        <g stroke="#1d2330" stroke-width="1.4">
+          <ellipse cx="200" cy="35" rx="50" ry="15" fill="#fff"/>
+          <rect x="80" y="70" width="240" height="40" rx="4" fill="#fff"/>
+          <rect x="80" y="130" width="240" height="40" rx="4" fill="#fff"/>
+          <polygon points="200,180 280,215 200,250 120,215" fill="#fff"/>
+          <rect x="360" y="195" width="140" height="40" rx="4" fill="#fff"/>
+          <ellipse cx="430" cy="285" rx="45" ry="15" fill="#fff"/>
+          <rect x="80" y="275" width="240" height="40" rx="4" fill="#e6effa"/>
+          <rect x="140" y="335" width="120" height="30" rx="4" fill="#fff"/>
+          <rect x="80" y="385" width="240" height="40" rx="4" fill="#e6effa"/>
+          <rect x="80" y="445" width="240" height="40" rx="4" fill="#e6effa"/>
+          <rect x="80" y="505" width="240" height="40" rx="4" fill="#fff"/>
+          <rect x="140" y="565" width="120" height="30" rx="4" fill="#fff"/>
+          <polygon points="200,605 280,640 200,675 120,640" fill="#fff"/>
+          <rect x="80" y="700" width="240" height="30" rx="4" fill="#fff"/>
+        </g>
+        <g fill="#1d2330" text-anchor="middle">
+          <text x="200" y="40">Start (t = 0)</text>
+          <text x="200" y="88">Initialise population P(t):</text><text x="200" y="103">random positions x and velocities v</text>
+          <text x="200" y="148">Evaluate population,</text><text x="200" y="163">assign fitness f(x<tspan baseline-shift="sub" font-size="10">i</tspan>)</text>
+          <text x="200" y="220">t &gt; T ?</text>
+          <text x="430" y="212">Output gbest</text><text x="430" y="227">p<tspan baseline-shift="sub" font-size="10">gb</tspan></text>
+          <text x="430" y="290">End</text>
+          <text x="200" y="292">Update personal best p<tspan baseline-shift="sub" font-size="10">(i,lb)</tspan></text><text x="200" y="308">and global best p<tspan baseline-shift="sub" font-size="10">gb</tspan></text>
+          <text x="200" y="355">i = 1</text>
+          <text x="200" y="402">Update velocity v<tspan baseline-shift="sub" font-size="10">i</tspan>(t+1)</text><text x="200" y="418" font-size="11">w·v + c₁r₁(p(i,lb) − x) + c₂r₂(pgb − x)</text>
+          <text x="200" y="462">Update position x<tspan baseline-shift="sub" font-size="10">i</tspan>(t+1)</text><text x="200" y="478" font-size="11">x<tspan baseline-shift="sub" font-size="9">i</tspan>(t) + v<tspan baseline-shift="sub" font-size="9">i</tspan>(t+1)</text>
+          <text x="200" y="522">Evaluate new position,</text><text x="200" y="538">assign fitness</text>
+          <text x="200" y="585">i = i + 1</text>
+          <text x="200" y="645">i &gt; N ?</text>
+          <text x="200" y="720">t = t + 1</text>
+        </g>
+        <g fill="#5b6475" font-size="12">
+          <text x="300" y="208">Yes</text>
+          <text x="206" y="265">No</text>
+          <text x="62" y="632">No</text>
+          <text x="206" y="690">Yes</text>
+          <text x="35" y="460" transform="rotate(-90 35 460)" text-anchor="middle">next generation</text>
+          <text x="66" y="520" transform="rotate(-90 66 520)" text-anchor="middle">next particle</text>
+        </g>
+      </svg>
+      <figcaption>PSO flowchart. The blue boxes are the steps that make PSO different from other population methods.</figcaption>
+    </figure>
+    <div class="eq">v<sub>i</sub>(t+1) = w·v<sub>i</sub>(t) + c<sub>1</sub>r<sub>1</sub>(p<sub>(i,lb)</sub>(t) − x<sub>i</sub>(t)) + c<sub>2</sub>r<sub>2</sub>(p<sub>gb</sub>(t) − x<sub>i</sub>(t))<br>x<sub>i</sub>(t+1) = x<sub>i</sub>(t) + v<sub>i</sub>(t+1)</div>
+    <p>w = inertia weight, c<sub>1</sub> and c<sub>2</sub> = learning factors, r<sub>1</sub> and r<sub>2</sub> = random numbers in [0, 1].</p>
+    <p><strong>(c)</strong></p>
+    <figure>
+<svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="13">
+<path d="M80,100 Q270,20 460,100" stroke="#1f5fae" stroke-width="5" fill="none"/>
+<path d="M80,100 Q270,230 460,100" stroke="#1f5fae" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+<rect x="235" y="85" width="70" height="40" fill="#d9dee7" stroke="#1d2330"/>
+<circle cx="60" cy="100" r="28" fill="#fff" stroke="#1d2330" stroke-width="1.4"/>
+<circle cx="480" cy="100" r="28" fill="#fff" stroke="#1d2330" stroke-width="1.4"/>
+<g fill="#1d2330" text-anchor="middle">
+<text x="60" y="105">Nest</text><text x="480" y="105">Food</text><text x="270" y="110" font-size="12">Obstacle</text>
+<text x="270" y="40">short path: walked more often, strong pheromone</text>
+<text x="270" y="190" fill="#5b6475">long path: pheromone evaporates, trail fades</text>
+</g></svg><figcaption>Shortest-path finding with pheromone.</figcaption></figure>
+    <p>Ants first wander randomly. An ant that finds food walks back to the nest laying a <strong>pheromone</strong> trail, and others follow it and add more. Pheromone <strong>evaporates</strong>, but ants on the shorter path finish round trips sooner, so that trail is topped up more often and stays strongest. Soon most ants use the shortest path and the longer trail fades (1 mark). <strong>Stigmergy</strong> (Grassé) is indirect communication by changing the environment. The information is physical and non-symbolic, and it is local: only insects that visit that spot can sense it (1 mark).</p>
+    <p><strong>(d)</strong> Any four rows, 0.5 mark each:</p>
+    <table class="cmp">
+      <tr><th>Heading</th><th>PSO</th><th>ACO</th></tr>
+      <tr><td>Inspiration</td><td>Bird flocking / fish schooling</td><td>Ants foraging for food</td></tr>
+      <tr><td>Proposed by</td><td>Eberhart and Kennedy (1995)</td><td>Colorni, Dorigo and Maniezzo (early 1990s, Ant System)</td></tr>
+      <tr><td>Communication</td><td>Direct: every particle knows gbest</td><td>Indirect: pheromone on the environment (stigmergy)</td></tr>
+      <tr><td>Solution</td><td>A position in a continuous space</td><td>A path built step by step on a graph</td></tr>
+      <tr><td>How it moves</td><td>Velocity update using pbest and gbest</td><td>Probabilistic choice using pheromone τ and visibility η = 1/d</td></tr>
+      <tr><td>Typical problems</td><td>Continuous non-linear functions</td><td>Combinatorial / path problems: TSP, QAP, routing</td></tr>
+    </table>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 3: Search Spaces and Problem Types</h3><span class="marks">[5 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">Give three differences between a search space and a state space.</span><span class="pm">[1.5]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">List the four things needed to build an AI system to solve a particular problem.</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">State the two ways the state space representation matches the structure of problem solving.</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(d)</span><span class="txt">Name the three stages of formulating a problem, illustrated with the Ajlun → Amman example.</span><span class="pm">[1.5]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> 0.5 mark each:</p>
+    <table class="cmp">
+      <tr><th>Search space</th><th>State space</th></tr>
+      <tr><td>All possible exploration paths</td><td>All possible valid configurations</td></tr>
+      <tr><td>Includes paths + states</td><td>Only states</td></tr>
+      <tr><td>Used during search</td><td>Used for modelling the problem</td></tr>
+    </table>
+    <p><strong>(b)</strong> (1) Define the problem precisely. (2) Analyse the problem. (3) Isolate and represent the task knowledge needed to solve it. (4) Choose the best problem-solving technique and apply it.</p>
+    <p><strong>(c)</strong> (1) It gives a <strong>formal definition</strong> of a problem: convert a given situation into a desired situation using a set of permissible operations. (2) It defines solving as a combination of <strong>known techniques</strong> (each a rule for a single step in the space) and <strong>search</strong>, which explores the space to find a path from the current state to a goal state.</p>
+    <p><strong>(d)</strong> 0.5 mark each. <strong>Formulate the goal:</strong> be in Amman. <strong>Formulate the problem:</strong> states = cities, actions = drive between cities. <strong>Find a solution:</strong> a sequence of cities, e.g. Ajlun → Jarash → Amman.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 4: Local Search and Hill Climbing</h3><span class="marks">[5 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">What is local search, why is it called “local”, and when is it suitable? Give two example problems.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">Why is hill climbing described as <em>greedy</em>, and of which general method is it a variant?</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">Distinguish between a <em>shoulder</em>, a <em>flat local maximum</em> and a <em>ridge</em>, and give two advantages of hill climbing.</span><span class="pm">[2]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> Local search keeps a single current state and moves to neighbouring states to try to improve it. It doesn't store the path, which is why it is “local” (1 mark). It suits problems where the path doesn't matter and the goal state itself is the solution, so it is an optimisation search. Examples (any two): job scheduling, graph colouring, N-Queens, ML optimisers that minimise a cost function (1 mark).</p>
+    <p><strong>(b)</strong> It always takes the best <em>immediate</em> move without looking ahead, which makes it greedy. It is a variant of <strong>generate-and-test</strong>: generate neighbours, test them with the objective function, and use the result to improve.</p>
+    <p><strong>(c)</strong> A <strong>shoulder</strong> is a flat region with an uphill edge, so moving sideways along it leads higher. A <strong>flat local maximum</strong> is a flat region with no uphill exit. A <strong>ridge</strong> is an uphill slope where every single-step move goes down (1 mark). Advantages, any two (1 mark): low memory (it stores only the current state); fast convergence; problem independent and easy to customise.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 5: Hill Climbing on 4-Queens</h3><span class="marks">[5 marks]</span></div>
+  <p class="secnote" style="margin-top:8px">States are written as four row numbers for columns a–d, with rows counted from the <strong>bottom</strong>.</p>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">Why is the state written as one queen per column? How many states does this give, and how many of them are solutions?</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">Calculate h for the state <strong>2433</strong> and list the attacking pairs.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">Calculate h for each neighbour you get by moving <strong>queen c only</strong>. Which neighbour would steepest-descent hill climbing choose, and why does the search then stop?</span><span class="pm">[2]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> One queen per column rules out column attacks from the start and keeps the state small. It gives 4<sup>4</sup> = <strong>256</strong> states, of which <strong>2</strong> are solutions (2413 and 3142).</p>
+    <span class="f">(b) 2433: a2, b4, c3, d3
+  a2–b4 Δc1 Δr2 no     a2–c3 Δc2 Δr1 no     a2–d3 Δc3 Δr1 no
+  b4–c3 Δc1 Δr1 DIAG ✓ b4–d3 Δc2 Δr1 no     c3–d3 same row ✓
+  h = 2
+
+(c) Move queen c:
+  2413 (c1): no attacking pairs                       → h = 0
+  2423 (c2): a2–c2 row ✓, c2–d3 diag ✓                 → h = 2
+  2443 (c4): b4–c4 row ✓, c4–d3 diag ✓, a2–c4 diag ✓   → h = 3</span>
+    <p><strong>(b)</strong> 1 mark for checking all 6 pairs, 1 for h = 2. <strong>(c)</strong> 1 mark for the three values. It chooses <strong>2413</strong>, the lowest h, and stops because h = 0 is the goal test (no attacking pairs), so the puzzle is solved (1 mark).</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 6: Artificial Neural Networks</h3><span class="marks">[5 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">Match each part of a biological neuron to its part in an artificial neuron.</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">A neuron has inputs a = (0.5, 1, −1) and weights W = (0.8, −0.2, 0.4). Calculate in<sub>i</sub> and the output using <strong>(i)</strong> a threshold function and <strong>(ii)</strong> the sigmoid g(x) = 1/(1 + e<sup>−x</sup>).</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">Explain the difference between single-layer and multilayer networks.</span><span class="pm">[1]</span></div>
+  <div class="part"><span class="lbl">(d)</span><span class="txt">Explain where, how and why ANNs are used in investment analysis and forecasting.</span><span class="pm">[1]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> Dendrites → inputs; synapse strength → weights; cell body → summation + activation; axon → output.</p>
+    <span class="f">(b) inᵢ = (0.8)(0.5) + (−0.2)(1) + (0.4)(−1) = 0.4 − 0.2 − 0.4 = −0.2
+(i)  Threshold: inᵢ = −0.2 ≤ 0  → aᵢ = 0
+(ii) Sigmoid:   aᵢ = 1 / (1 + e^0.2) = 1 / 2.2214 ≈ 0.4502</span>
+    <p>Award 1 mark for in<sub>i</sub> and 1 for both outputs. Note that the sigmoid of a negative input is below 0.5.</p>
+    <p><strong>(c)</strong> A single-layer network connects the inputs straight to the outputs, so it can only learn linearly separable patterns. A multilayer network adds hidden layers, which lets it learn non-linear patterns (e.g. XOR).</p>
+    <p><strong>(d)</strong> <em>Where:</em> share prices, market trends, loan risk, sales and weather. <em>How:</em> past data (prices, volumes, indicators) is fed to the input layer, the network is trained on what actually happened next, and it outputs a prediction. <em>Why:</em> financial data is non-linear and keeps changing, and an ANN finds hidden relationships and can be retrained as new data arrives.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 7: Recurrent Neural Networks</h3><span class="marks">[5 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">How does an RNN differ from a feedforward network? List the three working steps of an RNN.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">Compare the exploding and vanishing gradient problems, including the effect each has on the model.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">Why is RNN training slow on long texts?</span><span class="pm">[1]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> In a feedforward network, signals go one way with no memory. In an RNN, the hidden layer's output is fed back as input at the next time step, so it keeps a memory (the hidden state) of past inputs and suits sequential data (1 mark). Working steps (1 mark): (1) <strong>state update</strong>: combine the current input with the previous hidden state; (2) <strong>activation function</strong>: apply a non-linear function such as tanh to get the new hidden state; (3) <strong>output calculation</strong> from the hidden state.</p>
+    <p><strong>(b)</strong> <strong>Exploding gradient:</strong> the gradient grows exponentially, so the RNN becomes unstable and behaves erratically. This leads to <em>overfitting</em> (accurate on training data, poor on real data) (1 mark). <strong>Vanishing gradient:</strong> the gradient approaches zero, so the RNN fails to learn, leading to <em>underfitting</em>. Both are worse on long sequences (1 mark).</p>
+    <p><strong>(c)</strong> The data is processed sequentially, one step at a time, so it can't be parallelised. Long texts therefore need a lot of computing power, memory and time.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Section B: answer ALL questions (30 marks)</div><div class="q">
+  <div class="qhead"><h3>Question 8: Recursive Neural Networks (RvNN)</h3><span class="marks">[5 marks]</span></div>
+  <div class="part"><span class="lbl">(a)</span><span class="txt">Define a Recursive Neural Network and list the parts of its architecture.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(b)</span><span class="txt">Say whether an RNN or an RvNN suits each task, with a short reason: (i) forecasting tomorrow's share price, (ii) analysing the grammatical structure of a sentence, (iii) speech recognition, (iv) building a sentence's meaning from its phrases.</span><span class="pm">[2]</span></div>
+  <div class="part"><span class="lbl">(c)</span><span class="txt">State one thing RNNs and RvNNs have in common.</span><span class="pm">[1]</span></div>
+  <button class="tog">Show answer</button>
+  <div class="answer">
+    <h4>Model answer</h4>
+    <p><strong>(a)</strong> An RvNN is a deep learning model for hierarchical, tree-structured data. It combines child nodes recursively (words → phrases → sentence) up to a root node, capturing relationships between nested elements (1 mark). Architecture: input nodes → recursive combination layer → hidden representations → root node → output layer (1 mark).</p>
+    <p><strong>(b)</strong> 0.5 mark each. (i) <strong>RNN</strong>: sequential, time-ordered data. (ii) <strong>RvNN</strong>: tree / nested structure. (iii) <strong>RNN</strong>: an audio sequence over time. (iv) <strong>RvNN</strong>: combines phrases bottom-up into a sentence.</p>
+    <p><strong>(c)</strong> Both reuse the <strong>same weights</strong> to build representations, and both are widely used for language tasks.</p>
+  </div>
+</div></section><section class="card"><div class="sec">Question bank: other ways each topic can be asked</div><div class="q">
+  <div class="qhead"><h3>CNN</h3><span class="marks">10-mark topic</span></div>
+  <ol>
+    <li>Explain the convolution operation with a worked example using a 3×3 input and a 2×2 kernel. [3]</li>
+    <li>Define channels, stride and padding, and explain how each affects the feature map. [3]</li>
+    <li>Why is a large stride used, and what is lost? [2]</li>
+    <li>Trace feature map sizes through the slide-18 CNN (36×36 → … → 4 class units). [3]</li>
+    <li>What would happen to a CNN with no activation functions? [2]</li>
+    <li>Explain flattening and the role of fully connected layers. [2]</li>
+  </ol>
+  <button class="tog">Show answer pointers</button>
+  <div class="answer">
+    <ol>
+      <li>[0 1 2; 3 4 5; 6 7 8] with [0 1; 2 3] gives 19, 25 / 37, 43. Show the first window: 0·0 + 1·1 + 3·2 + 4·3 = 19.</li>
+      <li>Channels: separate R/G/B matrices with their own kernels. Stride: pixels moved per step, larger gives a smaller output. Padding: a border of zeros so the edges are covered equally and the output shrinks less.</li>
+      <li>It covers the image faster and cuts computation, but gives a smaller output and can skip fine detail.</li>
+      <li>36 → conv 9×9 → 28×28×4 → pool → 14×14 → conv 5×5×4 → 10×10×8 → pool → 5×5 → conv 5×5×8 → 4 class units.</li>
+      <li>The whole network would collapse into one large linear model and couldn't learn complex patterns.</li>
+      <li>Flattening turns the maps into one vector. FC layers combine the features to classify, and SoftMax gives the probabilities.</li>
+    </ol>
+  </div>
+</div></section><section class="card"><div class="sec">Question bank: other ways each topic can be asked</div><div class="q">
+  <div class="qhead"><h3>PSO and ACO</h3><span class="marks">10-mark topic</span></div>
+  <ol>
+    <li>Perform one PSO iteration for f(x) = x² with three particles. [4]</li>
+    <li>Explain the three terms of the velocity equation. [2]</li>
+    <li>Give the advantages of PSO. [2]</li>
+    <li>Explain the ACO transition probability rule, and the roles of α, β and ρ. [3]</li>
+    <li>Calculate ACO transition probabilities for given τ and d. [2]</li>
+    <li>List the four steps of the ACO algorithm. [2]</li>
+    <li>Discuss the applications of ACO, with the TSP explained. [3]</li>
+    <li>Give the advantages and disadvantages of ACO. [2]</li>
+    <li>Explain where PSO and ACO sit in AI: CI → EC → Swarm Intelligence. [1]</li>
+  </ol>
+  <button class="tog">Show answer pointers</button>
+  <div class="answer">
+    <ol>
+      <li>Notes example: x = 4, −2, 3, v = 0, w = 0.5, c = 1, r = 0.5 → new x = 1, −2, 0.5; gbest moves from −2 to 0.5.</li>
+      <li>Inertia (w·v), cognitive pull to pbest, social pull to gbest.</li>
+      <li>Simple concepts and operators; cheap in memory and speed; easy to implement; cooperative sharing of gbest.</li>
+      <li>p = τ<sup>α</sup>η<sup>β</sup> / Σ τ<sup>α</sup>η<sup>β</sup> over allowed nodes. α = trail importance, β = visibility importance, ρ = evaporation rate.</li>
+      <li>Multiply τ × (1/d) for each edge, then divide by the total (see Paper 2, Q2d).</li>
+      <li>Initialise τ and η → construct solutions (with tabu list) → evaporate + deposit Δτ → terminate or repeat.</li>
+      <li>TSP (NP-hard, the first ACO benchmark), QAP, network routing, vehicle routing with time windows.</li>
+      <li>Advantages: parallelism, positive feedback, efficient on TSP/QAP, adapts to change. Disadvantages: hard to analyse, the distribution changes each iteration, experimental research, uncertain convergence time.</li>
+      <li>Computational Intelligence → Evolutionary Computation → Swarm Intelligence → ACO and PSO.</li>
+    </ol>
+  </div>
+</div></section><section class="card"><div class="sec">Question bank: other ways each topic can be asked</div><div class="q">
+  <div class="qhead"><h3>Search spaces, hill climbing and 4-queens</h3><span class="marks">5-mark topics</span></div>
+  <ol>
+    <li>Draw a small state space (A, B, C, D) and the search tree built while exploring it. [2]</li>
+    <li>Formulate the 8-puzzle and draw a start and goal state. [3]</li>
+    <li>Write the hill-climbing pseudocode and explain the ≤ test. [2]</li>
+    <li>Describe the five types of hill climbing. [3]</li>
+    <li>From 1111, show a steepest-descent run on 4-queens to a solution. [3]</li>
+    <li>Show a 4-queens run that gets stuck, and explain the fix. [2]</li>
+  </ol>
+  <button class="tog">Show answer pointers</button>
+  <div class="answer">
+    <ol>
+      <li>Map A→B→D and A→C→D; tree root A with children B and C, each leading to D. Label start, goal and actions.</li>
+      <li>Start 7 2 4 / 5 _ 6 / 8 3 1 and goal _ 1 2 / 3 4 5 / 6 7 8. Blank moves L/R/U/D, each costs 1.</li>
+      <li>An equally good neighbour also returns, so the search stops on a plateau.</li>
+      <li>Simple, steepest-ascent, stochastic / first-choice, sideways moves, random-restart.</li>
+      <li>1111 (6) → 1411 (3) → 2411 (1) → 2413 (0).</li>
+      <li>1234 (6) → 2234 (4) → 2134 (2), then stuck on a plateau. Fix with sideways moves or random restart. Steepest ascent solves only 101 of 256 starts.</li>
+    </ol>
+  </div>
+</div></section><section class="card"><div class="sec">Question bank: other ways each topic can be asked</div><div class="q">
+  <div class="qhead"><h3>ANN, RNN and RvNN</h3><span class="marks">5-mark topics</span></div>
+  <ol>
+    <li>Draw and label a human neuron. [2]</li>
+    <li>Explain supervised, unsupervised and reinforcement learning. [3]</li>
+    <li>Feedforward vs feedback topology, including the unit delay z<sup>−1</sup>. [2]</li>
+    <li>Explain pattern recognition as an ANN application (where, how, why). [2]</li>
+    <li>Draw an unfolded RNN and write h<sub>t</sub> = f(W<sub>hh</sub>h<sub>t−1</sub> + W<sub>xh</sub>x<sub>t</sub>). [2]</li>
+    <li>The three RNN types, with examples. [1.5]</li>
+    <li>BRNN, LSTM and GRU. [1.5]</li>
+    <li>RNN vs RvNN in a table, with diagrams. [5]</li>
+  </ol>
+  <button class="tog">Show answer pointers</button>
+  <div class="answer">
+    <ol>
+      <li>Label dendrites, nucleus, cell body, axon, myelin sheath and synaptic terminals.</li>
+      <li>Supervised: desired output given, weights adjusted over epochs. Unsupervised: no output, finds clusters (Kohonen). Reinforcement: a teacher's score, slower learning.</li>
+      <li>Feedforward is one-way and static. Feedback loops outputs back through z<sup>−1</sup>, which makes it dynamic and gives it memory.</li>
+      <li>OCR, faces, signatures, scans. Trained on labelled images; copes with noisy, varied input.</li>
+      <li>Chain h<sub>t−1</sub> → h<sub>t</sub> → h<sub>t+1</sub>, with x below and y above, and the same weights at each step.</li>
+      <li>One-to-many: captioning. Many-to-one: sentiment. Many-to-many: translation.</li>
+      <li>BRNN: forward + backward layers. LSTM: longer memory (the “Tom is a cat” example). GRU: update and forget gates.</li>
+      <li>Rows: input data, structure, processing order, what it combines, key parts, what it captures, typical use.</li>
+    </ol>
+  </div>
+</div></section><nav><button id="p" aria-label="Previous">‹</button><span id="pos"></span><button id="n" aria-label="Next">›</button></nav><script>const c=[...document.querySelectorAll('.card')];let k=0;
+function go(n){k=Math.max(0,Math.min(c.length-1,n));c.forEach((e,i)=>e.classList.toggle('on',i===k));
+document.getElementById('pos').textContent=(k+1)+'/'+c.length;window.scrollTo(0,0);try{localStorage.setItem('ai2w3',k)}catch(e){}}
+document.getElementById('p').onclick=()=>go(k-1);document.getElementById('n').onclick=()=>go(k+1);
+document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,s=a.classList.toggle('show');
+b.textContent=s?'Hide answer':'Show answer';b.classList.toggle('on',s);if(s)a.scrollIntoView({behavior:'smooth',block:'start'});});
+let x0=null,y0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(k+(dx<0?1:-1));x0=null},{passive:true});
+let s=0;try{s=+localStorage.getItem('ai2w3')||0}catch(e){}go(s);</script></body></html>
