@@ -1,27 +1,31 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI2 Paper 3 (Watch)</title><style>*{box-sizing:border-box}html,body{margin:0;background:#000;color:#eee;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
-.card{display:none;padding:16vw 11vw 30vw}.card.on{display:block}
-.sec{font-size:11px;color:#8fb4e8;text-align:center;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-.qhead{text-align:center}.qhead h3{font-size:16px;margin:0}.marks{display:block;font-size:12px;color:#9aa}
-.part{display:block;margin:10px 0}.part .lbl{font-weight:700;margin-right:4px}.part .pm{color:#9aa;font-size:12px;margin-left:4px}
-.secnote{font-size:12px;color:#9aa}
-table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:6px auto;font-size:12px}
-td,th{border:1px solid #555;padding:2px 6px;text-align:center}th{background:#222}
-table.cmp td,table.cmp th{text-align:left}
-code,.f{font-family:Consolas,monospace;font-size:11px}
-.f{display:block;background:#111;border:1px solid #333;padding:6px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
-.eq{background:#111;border:1px solid #333;padding:6px;margin:6px 0;font-size:13px;overflow-x:auto}
-.brace .b{font-size:30px}.brace table{display:inline-table}.brace td{border:none;font-size:12px}
-figure{margin:8px 0;background:#fff;border-radius:8px;padding:4px}figure svg{width:100%;height:auto;display:block}
-figcaption{color:#333;font-size:10px;text-align:center}
-ul,ol{padding-left:18px;margin:6px 0}.mcq ol{list-style:upper-alpha}
-.answer{scroll-margin-top:16vw;display:none;margin-top:10px;background:#0f2a17;border-left:3px solid #4caf50;padding:8px 10px;border-radius:6px;font-size:14px}
-.answer.show{display:block}.answer h4{margin:0 0 4px;font-size:11px;color:#7fd28a;text-transform:uppercase}
-.tog{display:block;margin:14px auto 0;width:70%;min-height:44px;border-radius:22px;border:none;background:#1f5fae;color:#fff;font-size:15px}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI2 Paper 3 (Watch)</title><style>*{box-sizing:border-box}
+html{--s:5.4;font-size:calc(var(--s)*1vw);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#000;color:#f2f2f2;font-family:"Segoe UI",system-ui,sans-serif;font-size:1rem;line-height:1.4}
+.card{display:none;padding:15vw 10vw 32vw}.card.on{display:block}
+.sec{padding:0 8vw;font-size:.62rem;color:#8fb4e8;text-align:center;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.qhead{text-align:center}.qhead h3{font-size:1.08rem;line-height:1.25;margin:0}.marks{display:block;font-size:.72rem;color:#9aa}
+.part{display:block;margin:.7rem 0}.part .lbl{font-weight:700;margin-right:.2rem}.part .pm{color:#9aa;font-size:.72rem;margin-left:.2rem}
+.secnote{font-size:.72rem;color:#9aa}
+p{margin:.5rem 0}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:.4rem auto;font-size:.82rem}
+td,th{border:1px solid #666;padding:.15rem .4rem;text-align:center}th{background:#222}
+table.cmp{font-size:.72rem}table.cmp td,table.cmp th{text-align:left}
+code{font-family:Consolas,monospace;font-size:.85rem}
+.f{display:block;font-family:Consolas,monospace;font-size:.68rem;line-height:1.35;background:#111;border:1px solid #333;padding:.4rem;margin:.4rem 0;white-space:pre-wrap;word-break:break-word}
+.eq{background:#111;border:1px solid #333;padding:.4rem;margin:.4rem 0;font-size:.8rem;overflow-x:auto}
+.brace .b{font-size:2rem}.brace table{display:inline-table;font-size:.75rem}.brace td{border:none}
+figure.wide{overflow-x:auto}figure.wide svg{width:230%;max-width:none}figure{margin:.5rem 0;background:#fff;border-radius:.5rem;padding:.2rem}figure svg{width:100%;height:auto;display:block}
+figcaption{color:#333;font-size:.6rem;text-align:center}
+ul,ol{padding-left:1.1rem;margin:.4rem 0}li{margin:.25rem 0}.mcq ol{list-style:upper-alpha}
+.answer{scroll-margin-top:15vw;display:none;margin-top:.7rem;background:#0f2a17;border-left:.2rem solid #4caf50;padding:.5rem .6rem;border-radius:.4rem}
+.answer.show{display:block}.answer h4{margin:0 0 .3rem;font-size:.65rem;color:#7fd28a;text-transform:uppercase}
+.tog{display:block;margin:1rem auto 0;width:72%;min-height:13vw;border-radius:7vw;border:none;background:#1f5fae;color:#fff;font-size:.9rem}
 .tog.on{background:#3c8d4a}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0 7vw;background:linear-gradient(transparent,#000 35%)}
-nav button{width:48px;height:48px;border-radius:50%;border:none;background:#333;color:#fff;font-size:22px}
-#pos{font-size:12px;color:#aaa;min-width:44px;text-align:center}
-.title{padding:22vw 12vw;text-align:center}.title h1{font-size:18px;margin:0 0 8px}.title p{font-size:13px;color:#aaa}</style></head><body><section class="card"><div class="title"><h1>AI2 Sample Paper 3</h1><p>50 marks · Section A both 10-mark Qs · Section B all six 5-mark Qs</p><p>Swipe or use ‹ › to move.<br>Tap “Show answer” to check.</p></div></section><section class="card"><div class="sec">Section A: answer BOTH questions (20 marks)</div><div class="q">
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:2.5vw;padding:2vw 0 6vw;background:linear-gradient(transparent,#000 30%)}
+nav button{width:13vw;height:13vw;border-radius:50%;border:none;background:#333;color:#fff;font-size:7vw;line-height:1;padding:0}
+nav #z{font-size:4.6vw;font-weight:700;background:#1f3a5e}
+#pos{font-size:4vw;color:#bbb;min-width:11vw;text-align:center}
+.title{padding:22vw 10vw 30vw;text-align:center}.title h1{font-size:1.25rem;margin:0 0 .5rem}.title p{font-size:.8rem;color:#bbb}</style></head><body><section class="card"><div class="title"><h1>AI2 Paper 3</h1><p>50 marks</p><p>‹ › or swipe to move<br><b>Aa</b> = text size</p></div></section><section class="card"><div class="sec">Section A: answer BOTH questions (20 marks)</div><div class="q">
   <div class="qhead"><h3>Question 1: Convolutional Neural Networks</h3><span class="marks">[10 marks]</span></div>
   <div class="part"><span class="lbl">(a)</span><span class="txt">With a neat, labelled diagram, explain the basic architecture of a CNN. Show which part does feature extraction and which part does classification, and say where ReLU and SoftMax are used.</span><span class="pm">[3]</span></div>
   <div class="part"><span class="lbl">(b)</span><span class="txt">What is a pixel, and how is a colour image represented as input to a CNN?</span><span class="pm">[1]</span></div>
@@ -373,13 +377,17 @@ Flatten: 15 × 15 × 20 = 4500</span>
       <li>Rows: input data, structure, processing order, what it combines, key parts, what it captures, typical use.</li>
     </ol>
   </div>
-</div></section><nav><button id="p" aria-label="Previous">‹</button><span id="pos"></span><button id="n" aria-label="Next">›</button></nav><script>const c=[...document.querySelectorAll('.card')];let k=0;
+</div></section><nav><button id="p" aria-label="Previous">‹</button><span id="pos"></span><button id="z" aria-label="Text size">Aa</button><button id="n" aria-label="Next">›</button></nav><script>const c=[...document.querySelectorAll('.card')];let k=0;
 function go(n){k=Math.max(0,Math.min(c.length-1,n));c.forEach((e,i)=>e.classList.toggle('on',i===k));
 document.getElementById('pos').textContent=(k+1)+'/'+c.length;window.scrollTo(0,0);try{localStorage.setItem('ai2w3',k)}catch(e){}}
 document.getElementById('p').onclick=()=>go(k-1);document.getElementById('n').onclick=()=>go(k+1);
 document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,s=a.classList.toggle('show');
 b.textContent=s?'Hide answer':'Show answer';b.classList.toggle('on',s);if(s)a.scrollIntoView({behavior:'smooth',block:'start'});});
-let x0=null,y0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+let x0=null,y0=null;addEventListener('touchstart',e=>{if(e.target.closest('figure.wide')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
 if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(k+(dx<0?1:-1));x0=null},{passive:true});
+const Z=[4.6,5.4,6.3,7.2];let zi=1;try{const v=localStorage.getItem('ai2wz');if(v!==null)zi=+v}catch(e){}
+function setz(){document.documentElement.style.setProperty('--s',Z[zi]);try{localStorage.setItem('ai2wz',zi)}catch(e){}}
+document.getElementById('z').onclick=()=>{zi=(zi+1)%Z.length;setz()};setz();
+document.querySelectorAll('figure svg').forEach(v=>{const b=v.viewBox.baseVal;if(b&&b.width/b.height>3)v.parentElement.classList.add('wide')});
 let s=0;try{s=+localStorage.getItem('ai2w3')||0}catch(e){}go(s);</script></body></html>
